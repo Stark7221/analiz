@@ -16,7 +16,9 @@ app.use(express.json());
 app.use(cors());
 
 // Database Connection
-mongoose.connect('mongodb+srv://serhatelikci_db_user:M4u7pegTV609jFQQ@cluster0.krykayz.mongodb.net/auth-app?retryWrites=true&w=majority&appName=Cluster0')
+const mongoUrl = process.env.MONGO_URL || 'mongodb+srv://serhatelikci_db_user:M4u7pegTV609jFQQ@cluster0.krykayz.mongodb.net/auth-app?retryWrites=true&w=majority&appName=Cluster0';
+
+mongoose.connect(mongoUrl)
   .then(() => console.log('Connected to MongoDB'))
   .catch((err) => console.error('MongoDB connection error:', err));
 
